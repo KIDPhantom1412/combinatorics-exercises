@@ -18,6 +18,7 @@
 - `assets/` — 图片，只保留含手绘示意图的页面（按章分文件夹）
 - `textbook/` — 教材 PDF，仅本地使用，**不提交**（见 `.gitignore`）
 - `.agents/skills/pdf-ocr/` — 按页提取教材 PDF 文字的小工具（文本层优先，扫描页 OCR）
+- `.agents/skills/pdf-to-image/` — 把笔记 PDF 按页渲染成图片（手写作业的 PDF 输入）
 - `.agents/skills/image-compress/` — 作业图片压缩与规范命名（长边 2000、质量 85，约压到原图 10%）
 
 ## 本地文件
