@@ -12,9 +12,7 @@ tags: [完美覆盖, 奇偶性, 染色论证, 分区构造]
 
 ### 原题
 
-> 2. Consider an $m$-by-$n$ chessboard with $m$ and $n$ both odd. To fix the notation, suppose that the square in the upper left-hand corner is colored white. Show that if a white square is cut out anywhere on the board, the resulting pruned board has a perfect cover by dominoes.
-
-即：$m,n$ 均为奇数，左上角为白格；证明挖去**任意一个白格**后，剩下的棋盘总能用 $1\times2$ 骨牌完美覆盖。
+> 2. 设 $m\times n$ 棋盘的 $m$ 与 $n$ 均为奇数。为固定记号，约定左上角的方格为白色。证明：在棋盘上**任意**挖去一个白色方格后，剩下的棋盘总能用 $1\times 2$ 骨牌完美覆盖。
 
 (Brualdi, §1.8, Ex. 2)
 
