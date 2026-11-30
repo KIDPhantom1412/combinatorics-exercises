@@ -15,9 +15,10 @@
 ## 目录
 
 - `exercises/` — Markdown 存档，按章分文件夹（`ch01/`、`ch02/` …）
-- `assets/` — 原始图片（可选）
+- `assets/` — 图片，只保留含手绘示意图的页面（按章分文件夹）
 - `textbook/` — 教材 PDF，仅本地使用，**不提交**（见 `.gitignore`）
 - `.agents/skills/pdf-ocr/` — 按页提取教材 PDF 文字的小工具（文本层优先，扫描页 OCR）
+- `.agents/skills/image-compress/` — 作业图片压缩与规范命名（长边 2000、质量 85，约压到原图 10%）
 
 ## 本地文件
 

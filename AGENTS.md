@@ -29,10 +29,11 @@ Agent 需要做到：
 │   ├── ch01/
 │   │   └── <YYYY-MM-DD>-ex<题号>-<slug>.md
 │   └── ch02/ ...
-├── assets/            # 用户上传的原始图片（可选保留）
-│   └── <YYYY-MM-DD>/
+├── assets/            # 存图：仅手绘示意图（按章分文件夹）
+│   └── ch<NN>/
 ├── textbook/          # 教材 PDF 放置处（被 .gitignore 忽略，永不提交）
 ├── .agents/skills/pdf-ocr/  # 按页提取教材 PDF 文本（文本层优先，扫描页走 OCR）
+├── .agents/skills/image-compress/  # 压缩作业图片并入 assets/
 ├── tmp/               # 脚本临时输出（被 .gitignore 忽略）
 └── .gitignore
 ```
@@ -104,7 +105,10 @@ tags: [排列, 组合, 二项式系数]
 要求：
 
 - 行内公式用 `$...$`，独立公式用 `$$...$$`；只使用 GitHub 支持的 KaTeX 子集。
-- 图片按 `<YYYY-MM-DD>/p<题号>.jpg` 放在 `assets/` 下，用相对路径 `../../assets/...` 引用（存档在 `exercises/ch<NN>/` 下，需回退两层）；不想存图就删掉这一行，不影响存档。
+- **图片只为示意图保留**：仓库空间有限，手写正文（推导、算式、数值计算）一律用 LaTeX 转写，**不存整页照片**。仅当该页确有**手绘示意图**（棋盘、拼块、地图、数独盘面等无法用文字表达的内容）时，才保存该页图片并在题解中引用；纯计算页直接删图。不必为了省空间去做裁剪。
+- 存图命名：`assets/ch<NN>/<YYYY-MM-DD>-ex<题号>-p<页码>.jpg`，`ch<NN>` 与 `ex<题号>` 与对应存档文件名保持一致；页码按实际页序（照片时间顺序与页码不一定一致，存图前先看图确认）。
+- 引用用相对路径 `../../assets/...`（存档在 `exercises/ch<NN>/` 下，需回退两层）；不存图就不写这一行，不影响存档。
+- 压缩一律用 `image-compress` skill：`uv run .agents/skills/image-compress/scripts/compress_image.py <照片> --chapter 1 --date <YYYY-MM-DD> --ex 4a`（默认长边 2000、质量 85，约压到原图 10%）。
 - 表格、列表优先于长段落，方便日后检索。
 
 ## 5. 批改标准
