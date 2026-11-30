@@ -17,7 +17,8 @@
 - `exercises/` — Markdown 存档
 - `assets/` — 原始图片（可选）
 - `textbook/` — 教材 PDF，仅本地使用，**不提交**（见 `.gitignore`）
+- `.agents/skills/pdf-ocr/` — 按页提取教材 PDF 文字的小工具（文本层优先，扫描页 OCR）
 
-## 版权说明
+## 本地文件
 
-本仓库不包含任何教材 PDF 或整页扫描件。存档中收录题面转录与使用者自己的作答内容。
+教材 PDF 只放在本地 `textbook/` 下，不进版本库。
