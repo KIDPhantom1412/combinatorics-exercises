@@ -37,7 +37,7 @@ Agent 需要做到：
 每次收到图片时，按以下顺序执行：
 
 1. **识别**：逐题读出题面与作答内容。字迹/公式不确定时用 `<!-- 存疑: ... -->` 标注并向用户确认，**不要臆测**。
-2. **转录题面**：用 LaTeX 重写题目，不抄录教材原文的整段文字（只保留必要的题号与条件），避免版权问题。
+2. **转录题面**：用 LaTeX 忠实重写题目。题面文字可以完整照抄（含题号与已知条件），只需保持与图片一致；教材其余正文（定理陈述、例题讲解、证明）不要大段抄录。
 3. **独立求解**：忽略用户答案，先自己完整解一遍，得到可验证的标准答案（必要时枚举小规模情形验算）。
 4. **比对批改**：对比用户的思路与结果，给出结论、得分与错因。
 5. **写存档**：在 `exercises/` 新建一份 Markdown（格式见 §4）。
@@ -56,29 +56,34 @@ date: 2026-11-30
 source: Brualdi, Introductory Combinatorics, 5th ed., §2.2 Exercises
 problems: [3, 5, 8]
 score: 2 / 3
-status: reviewed          # reviewed | partial | pending
+status: reviewed # reviewed | partial | pending
 tags: [排列, 组合, 二项式系数]
 ---
 
 ## 题目 3
 
 ### 原题
+
 > 用 LaTeX 转录的题面，保留题号与已知条件。
 
 ![题目原图](../assets/2026-11-30/p3.jpg)
 
 ### 我的解答
+
 按用户原意转录（保留其符号与步骤，不"顺手改正"）。
 
 ### 批改
+
 - **结论**：正确 / 部分正确 / 错误
 - **得分**：2 / 3（按步骤给分）
 - **问题**：指出具体表达式或步骤错在哪里、为什么错。
 
 ### 正确解答
+
 完整的推导，关键处给出理由而不仅是结论。
 
 ### 知识点
+
 涉及的定义、定理与教材位置，如「乘法原理 (Brualdi, §2.1)」。
 ```
 
@@ -110,25 +115,25 @@ tags: [排列, 组合, 二项式系数]
 - **教材引用**：`(Brualdi, §2.2, Ex. 3)`；中译本页码不写入正文（版本差异大）。
 - **术语对照**（存档时统一用左列）：
 
-| 中文 | English |
-| --- | --- |
-| 排列 / 组合 | permutation / combination |
-| 二项式系数 | binomial coefficient |
-| 多重集 | multiset |
-| 鸽巢原理 | pigeonhole principle |
-| 容斥原理 | inclusion–exclusion principle |
-| 递推关系 | recurrence relation |
-| 生成函数 | generating function |
-| 错排 | derangement |
-| 卡特兰数 | Catalan number |
-| 二部图 | bipartite graph |
-| 匹配 | matching |
-| Polya 计数定理 | Polya's counting theorem |
+| 中文           | English                       |
+| -------------- | ----------------------------- |
+| 排列 / 组合    | permutation / combination     |
+| 二项式系数     | binomial coefficient          |
+| 多重集         | multiset                      |
+| 鸽巢原理       | pigeonhole principle          |
+| 容斥原理       | inclusion–exclusion principle |
+| 递推关系       | recurrence relation           |
+| 生成函数       | generating function           |
+| 错排           | derangement                   |
+| 卡特兰数       | Catalan number                |
+| 二部图         | bipartite graph               |
+| 匹配           | matching                      |
+| Polya 计数定理 | Polya's counting theorem      |
 
 ## 7. 版本控制与版权
 
 - **任何教材 PDF、整页扫描件一律不提交**：`textbook/` 与 `*.pdf` 已在 `.gitignore` 中排除，提交前用 `git status` 复核。
-- 存档中只保留题面转录与用户自己的作答照片；不粘贴教材正文大段原文。
+- 题面可以完整照抄转录（这是存档的核心内容）；需要避免的是抄录教材的大段正文（讲解、例题、定理证明）。
 - 用户手写作业图片属于个人内容，仅在用户明确要求时提交到 `assets/`。
 
 ## 8. 后续可扩展方向
