@@ -14,7 +14,7 @@
 
 ## 目录
 
-- `exercises/` — Markdown 存档
+- `exercises/` — Markdown 存档，按章分文件夹（`ch01/`、`ch02/` …）
 - `assets/` — 原始图片（可选）
 - `textbook/` — 教材 PDF，仅本地使用，**不提交**（见 `.gitignore`）
 - `.agents/skills/pdf-ocr/` — 按页提取教材 PDF 文字的小工具（文本层优先，扫描页 OCR）

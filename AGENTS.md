@@ -25,8 +25,10 @@ Agent 需要做到：
 .
 ├── AGENTS.md          # 本文件：agent 工作约定
 ├── README.md
-├── exercises/         # Markdown 存档（长期产物）
-│   └── <YYYY-MM-DD>-<章节>-<slug>.md
+├── exercises/         # Markdown 存档（长期产物），按章分文件夹
+│   ├── ch01/
+│   │   └── <YYYY-MM-DD>-ex<题号>-<slug>.md
+│   └── ch02/ ...
 ├── assets/            # 用户上传的原始图片（可选保留）
 │   └── <YYYY-MM-DD>/
 ├── textbook/          # 教材 PDF 放置处（被 .gitignore 忽略，永不提交）
@@ -45,13 +47,20 @@ Agent 需要做到：
    题面有疑问或需要核对教材原文/习题编号时，用 `pdf-ocr` skill 读 `textbook/` 里的 PDF（中译本正文是扫描件，须走 OCR），**不要凭记忆补题面**。
 3. **独立求解**：忽略用户答案，先自己完整解一遍，得到可验证的标准答案（必要时枚举小规模情形验算）。
 4. **比对批改**：对比用户的思路与结果，给出结论、得分与错因。
-5. **写存档**：在 `exercises/` 新建一份 Markdown（格式见 §4）。
+5. **写存档**：在 `exercises/ch<NN>/` 下新建一份 Markdown（格式见 §4）。
 6. **回复用户**：在对话中直接给出批改结论摘要 + 文件路径，不要求用户复制粘贴任何内容。
 
 ## 4. Markdown 存档格式
 
-命名：`exercises/<YYYY-MM-DD>-ch<N>-<slug>.md`，例如
-`exercises/2026-11-30-ch2-permutations-and-combinations.md`。
+命名：`exercises/ch<NN>/<YYYY-MM-DD>-ex<题号>[-<其它题号>]-<slug>.md`
+
+- **按章分目录**：章节目录用两位编号 `ch01`…`ch14`，保证按名字排序就等于按章排序；该章第一次出现时才创建目录。
+- **题号进文件名**：紧跟在 `ex` 后面，保留原题号的写法（`ex4a`、`ex25`）。
+- **多题一份文件**时用 `+` 连接题号（如 `ex3+5+8`），不用 `-`，以免与区间混淆。
+
+例：`exercises/ch01/2026-11-30-ex4a-domino-tilings.md`、
+`exercises/ch02/2026-11-30-ex3+5+8-permutations-and-combinations.md`。
+
 一次上传的多道题写在同一文件内；同一题目二次订正时追加 `## 订正` 段落，不覆盖历史内容。
 
 ```markdown
@@ -95,7 +104,7 @@ tags: [排列, 组合, 二项式系数]
 要求：
 
 - 行内公式用 `$...$`，独立公式用 `$$...$$`；只使用 GitHub 支持的 KaTeX 子集。
-- 图片按 `<YYYY-MM-DD>/p<题号>.jpg` 放在 `assets/` 下，用相对路径 `../assets/...` 引用；不想存图就删掉这一行，不影响存档。
+- 图片按 `<YYYY-MM-DD>/p<题号>.jpg` 放在 `assets/` 下，用相对路径 `../../assets/...` 引用（存档在 `exercises/ch<NN>/` 下，需回退两层）；不想存图就删掉这一行，不影响存档。
 - 表格、列表优先于长段落，方便日后检索。
 
 ## 5. 批改标准
