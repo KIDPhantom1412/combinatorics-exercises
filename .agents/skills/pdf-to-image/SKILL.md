@@ -49,6 +49,6 @@ uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "笔记-23.pdf" --pa
 ## 注意
 
 - **页码是 PDF 物理页，不是笔记软件里显示的页码**。两者常差几页，先用 `--list` 与渲染结果核对。
-- 渲染出来的页同样遵守 AGENTS.md §4：**只有含手绘示意图的页才落盘**，纯文字页转写成 LaTeX 即可。
+- 渲染出来的页同样遵守 `exercises/EXERCISE_FORMAT.md` 的「图片」一节：**只有含手绘示意图的页才落盘**，纯文字页转写成 LaTeX 即可。
 - 落盘后把 `![说明](../../assets/ch<NN>/...)` 写进对应存档；同一题的存档文件名中的 `ex<题号>` 与这里一致。
 - `tmp/` 已被 gitignore，检视用的中间图不会进仓库。
