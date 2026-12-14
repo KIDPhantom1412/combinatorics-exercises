@@ -46,6 +46,13 @@ uv run .agents/skills/pdf-ocr/scripts/pdf_text.py "textbook/Introductory Combina
 
 路径含空格和中文，**必须用引号**；`--out` 会自动创建父目录。
 
+## 扫描页缓存
+
+`pdf_ocr.py` 自动按物理页保存 UTF-8 正文到 `tmp/ocr-cache/<文件名>-<内容摘要>/v1-dpi<分辨率>-score<阈值>/p022.txt` 等文件。PDF 内容、`--dpi` 或 `--min-score` 改变时会重新识别。文本层脚本不使用此缓存。
+
+- 日志中 `[cache]` 表示复用，`[ocr]` 表示新识别。全部命中时不加载 OCR 引擎。指定 `--save-images` 时仍会导出 PNG。
+- 加 `--force` 重新识别所选页面并更新缓存，例如更换 OCR 模型后。可与 `--out`、`--no-headers` 一起使用。
+
 ## 工作流
 
 1. `--toc` 找到目标章节 / 习题区间的物理页。

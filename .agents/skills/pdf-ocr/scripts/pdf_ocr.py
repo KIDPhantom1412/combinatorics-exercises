@@ -20,8 +20,11 @@ Examples
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
+from pathlib import Path
 import sys
+from tempfile import NamedTemporaryFile
 
 try:
     import pymupdf as fitz
@@ -148,6 +151,28 @@ def to_lines(items: list[tuple]) -> str:
     return "\n".join(lines)
 
 
+def cache_directory(pdf: Path, dpi: int, min_score: float) -> Path:
+    digest = hashlib.sha256()
+    with pdf.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return (Path("tmp/ocr-cache") / f"{pdf.stem}-{digest.hexdigest()[:16]}"
+            / f"v1-dpi{dpi}-score{min_score}")
+
+
+def cache_page(path: Path, text: str) -> None:
+    # Only publish complete pages, even if recognition is interrupted.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+        try:
+            tmp.write(text.encode("utf-8"))
+            tmp.close()
+            tmp_path.replace(path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -177,6 +202,7 @@ def main() -> int:
     ap.add_argument(
         "--no-headers", action="store_true", help="omit '===== p<N> =====' markers"
     )
+    ap.add_argument("--force", action="store_true", help="重新识别所选页并更新缓存")
     args = ap.parse_args()
 
     try:
@@ -186,21 +212,32 @@ def main() -> int:
 
     doc = fitz.open(args.pdf)
     pages = parse_pages(args.pages, doc.page_count)
-    engine = make_engine()
+    cache = cache_directory(Path(args.pdf), args.dpi, args.min_score)
+    engine = None
 
     if args.save_images:
         os.makedirs(args.save_images, exist_ok=True)
 
     blocks: list[str] = []
     for i in pages:
-        image = render(doc[i], args.dpi)
-        if args.save_images:
-            image.save(f"{args.save_images}/p{i + 1}.png")
-        text = to_lines(recognise(engine, image, args.min_score))
+        path = cache / f"p{i + 1:03d}.txt"
+        hit = not args.force and path.is_file()
+        if not hit or args.save_images:
+            image = render(doc[i], args.dpi)
+            if args.save_images:
+                image.save(f"{args.save_images}/p{i + 1}.png")
+        if hit:
+            text = path.read_text(encoding="utf-8")
+        else:
+            if engine is None:
+                engine = make_engine()
+            text = to_lines(recognise(engine, image, args.min_score))
+            cache_page(path, text)
         if not args.no_headers:
             blocks.append(f"===== p{i + 1} =====")
         blocks.append(text)
-        print(f"[ocr] p{i + 1}: {len(text)} chars", file=sys.stderr)
+        source = "cache" if hit else "ocr"
+        print(f"[{source}] p{i + 1}: {len(text)} chars", file=sys.stderr)
 
     payload = "\n".join(blocks)
     if args.out:
