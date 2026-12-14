@@ -24,6 +24,7 @@ source: Brualdi, Introductory Combinatorics, 5th ed., §2.2 Exercises
 problems: [3]
 score: 2 / 3
 status: reviewed # reviewed | partial | pending
+assistance: independent # independent | hinted | solution | unknown
 tags: [排列, 组合, 二项式系数]
 ---
 
@@ -57,6 +58,19 @@ tags: [排列, 组合, 二项式系数]
 
 - 同一题目二次订正时追加 `## 订正` 段落，不覆盖历史内容。
 - 一题一份文件；多个小问写在同一文件内，小问编号写进各小节内部（如 `### 原题` 下的 (a)(b)），不必拆成多道题。
+
+## 首次作答的辅助程度
+
+新存档填写 `assistance`，与得分和批改状态分开记录。旧存档缺少此字段时按 `unknown` 处理。
+
+| 值 | 含义 |
+| --- | --- |
+| `independent` | 独立完成 |
+| `hinted` | 得到提示后自行完成证明或计算 |
+| `solution` | 阅读完整解答后理解，或参照解答完成 |
+| `unknown` | 信息不足，无法判断 |
+
+以首次作答为准。订正时可在订正段落另记辅助程度，保留原字段。
 
 ## 正文要求
 
