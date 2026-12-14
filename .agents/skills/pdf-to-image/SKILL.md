@@ -16,17 +16,17 @@ description: 把 PDF（典型是手写笔记导出的 PDF）按页渲染成 JPEG
 
 | 模式 | 触发方式 | 输出 |
 | --- | --- | --- |
-| 检视 | 只给 `--pages` | `tmp/pdf-pages/p<N>.jpg`，用来先看清内容 |
+| 检视 | `--preview` 或 `--pages` | `tmp/pdf-pages/<文件名>-<路径摘要>/p<N>.jpg` |
 | 归档 | 同时给 `--chapter/--date/--ex` | `assets/ch<NN>/<YYYY-MM-DD>-ex<题号>-p<N>.jpg` |
 
 ## 标准流程
 
 ```sh
-# 1. 先看页数
-uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "/d/netdisk/.../笔记-23.pdf" --list
+# 1. 短笔记一次报告页数并预览
+uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "笔记-23.pdf" --preview
 
-# 2. 把目标页渲染到 tmp 供查看（低 dpi 够用，省时间）
-uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "笔记-23.pdf" --pages 6-9 --dpi 200 --max-edge 1400
+# 2. 超过 10 页时指定范围。已知页码时可直接运行这一步
+uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "笔记-23.pdf" --preview --pages 6-9
 
 # 3. 用视觉逐页读：确定题号、页码顺序、哪些页含示意图
 
@@ -36,6 +36,9 @@ uv run .agents/skills/pdf-to-image/scripts/pdf_to_images.py "笔记-23.pdf" --pa
 ```
 
 ## 参数
+
+- `--preview`：默认 200 dpi、长边 1400，可显式覆盖。超过 10 页且未指定 `--pages` 时只报告页数并提示选择范围。明确要全部时用 `--pages all`。不能与 `--list` 或归档参数合用。
+- `--out-dir`：指定检视输出目录，直接写入该目录。默认目录用不含扩展名的文件名和源文件绝对路径摘要区分同名文件。以本次输出的路径和页码为准。
 
 | 参数 | 说明 |
 | --- | --- |
